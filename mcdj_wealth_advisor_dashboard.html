@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>MCDJ WEALTH ADVISOR — Dashboard 2026</title>
+<!-- PWA / Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="MCDJ Calculator"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0A192F"/>
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22MCDJ%20Wealth%20Advisor%22%2C%22short_name%22%3A%22MCDJ%20Calc%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A192F%22%2C%22theme_color%22%3A%22%230A192F%22%2C%22orientation%22%3A%22any%22%7D"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  /* AirLume-inspired Palette */
+  --primary: #3B82F6; /* Bright Vibrant Blue */
+  --primary-dark: #1E3A8A;
+  --primary-pale: #EFF6FF;
+  --primary-mid: #93C5FD;
+  --accent: #60A5FA;
+
+  --bg-dark-grad: linear-gradient(135deg, #050B14 0%, #0F172A 100%); /* Deep space blue gradient for header */
+
+  --surface: #FFFFFF;
+  --bg: #F4F7FB; /* Very soft icy blue-grey for body */
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text: #0F172A;
+  --text-mid: #475569;
+  --text-muted: #94A3B8;
+
+  --success: #10B981; --success-bg: #ECFDF5; --success-border: #6EE7B7;
+  --warn: #F59E0B; --warn-bg: #FFFBEB;
+  --danger: #EF4444; --danger-bg: #FEF2F2;
+  --info: #3B82F6; --info-bg: #EFF6FF;
+
+  --radius: 12px;
+  --radius-lg: 24px; /* Much rounder cards for modern look */
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.03); /* Soft, diffused wide shadow */
+  --shadow-glow: 0 10px 30px rgba(59, 130, 246, 0.35); /* Neon Blue glow */
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,16px);padding-top:env(safe-area-inset-top,0px);}
+
+/* ── Header ── */
+.header{background:var(--bg-dark-grad);color:#fff;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+.header-brand{display:flex;align-items:center;gap:14px;}
+.header-logo{width:42px;height:42px;background:linear-gradient(135deg, var(--primary), var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-glow);}
+.header-logo span{font-weight:700;font-size:14px;color:#fff;letter-spacing:0.5px;}
+.header-title{font-size:16px;font-weight:600;letter-spacing:0.5px;color:#fff;}
+.header-year{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(255,255,255,.6); background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 20px;}
+.btn-print{background:var(--primary);border:none;color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;font-family:'IBM Plex Sans Thai',sans-serif;cursor:pointer;transition:all .2s ease; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);}
+.btn-print:hover{transform: translateY(-2px); box-shadow: 0 6px 16px rgba(59, 130, 246, 0.6);}
+
+/* ── Layout ── */
+.page{max-width:1160px;margin:0 auto;padding:2.5rem 1.5rem;}
+.two-col{display:grid;grid-template-columns:350px 1fr;gap:2rem;align-items:start;}
+.spacer{height:1rem;}
+@media(max-width:860px){.two-col{grid-template-columns:1fr;}.header{padding:0 1rem;}.page{padding:1.5rem 1rem;}}
+
+/* ── Cards ── */
+.card{background:var(--surface);border:1px solid rgba(255,255,255,0.8);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem;box-shadow:var(--shadow-md); position: relative;}
+.card:last-child{margin-bottom:0;}
+.card-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--surface);}
+.card-head-icon{width:36px;height:36px;border-radius:10px;background:var(--primary-pale);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:16px;}
+.card-head-title{font-size:15px;font-weight:700;color:var(--text);letter-spacing:.02em;}
+.card-body{padding:1.5rem;}
+
+/* ── Fields ── */
+.field{margin-bottom:1.25rem;}
+.field:last-child{margin-bottom:0;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+input[type=text],input[type=number],select{width:100%;padding:12px 14px;font-size:14px;font-family:'IBM Plex Sans Thai',sans-serif;color:var(--text);background:var(--bg);border:1px solid transparent;border-radius:var(--radius);transition:all .2s;-webkit-appearance:none;}
+input:focus,select:focus{outline:none;background:var(--surface);border-color:var(--primary-mid);box-shadow:0 0 0 4px var(--primary-pale);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.field-row-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;}
+.hidden{display:none!important;}
+
+/* ── Progress ── */
+.prog-item{margin-bottom:1.25rem;}
+.prog-item:last-child{margin-bottom:0;}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.prog-name{font-size:13px;color:var(--text-mid);font-weight:600;}
+.prog-val{font-size:14px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+.prog-bar-bg{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:4px;transition:width .6s cubic-bezier(0.4, 0, 0.2, 1);}
+.prog-bar.fyp{background:linear-gradient(90deg, #3B82F6, #8B5CF6);}
+.prog-bar.fyc{background:linear-gradient(90deg, #F59E0B, #FBBF24);}
+.prog-bar.active{background:linear-gradient(90deg, #10B981, #34D399);}
+.prog-bar.income{background:linear-gradient(90deg, #EC4899, #F472B6);}
+.prog-sub{font-size:11px;color:var(--text-muted);margin-top:6px;}
+
+/* ── Executive Summary ── */
+.exec-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.exec-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.exec-metric{padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);transition:transform 0.2s;}
+.exec-metric:hover{transform:translateY(-2px); box-shadow:var(--shadow-md);}
+.exec-metric.highlight{background:linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);border-color:transparent;box-shadow:var(--shadow-glow);}
+.exec-metric.highlight .em-lbl{color:rgba(255,255,255,0.7);}
+.exec-metric.highlight .em-val{color:#fff;}
+.exec-metric.highlight .em-sub{color:rgba(255,255,255,0.7);}
+.exec-metric.success{background:var(--success-bg);border-color:var(--success-border);}
+.exec-metric.success .em-lbl{color:var(--success);}
+.exec-metric.success .em-val{color:var(--success);}
+.em-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:6px;}
+.em-val{font-size:24px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--text);line-height:1.2;letter-spacing:-0.02em;}
+.em-val.large{font-size:32px;}
+.em-sub{font-size:11px;color:var(--text-muted);margin-top:6px;}
+
+/* ── Remaining box ── */
+.remain-box{padding:1.25rem;border-radius:16px;background:var(--surface);border:1px dashed var(--border-strong); box-shadow:var(--shadow-sm);}
+.remain-title{font-size:12px;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.875rem;}
+.remain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+.remain-item{display:flex;flex-direction:column;}
+.remain-lbl{font-size:11px;color:var(--text-muted);margin-bottom:2px;}
+.remain-val{font-size:16px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+.remain-val.zero{color:var(--success);}
+
+/* ── Qual display ── */
+.qual-status-row{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--bg);border-radius:12px;margin-bottom:1.25rem;}
+.qual-badge{font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;}
+.qual-none{background:var(--border);color:var(--text-muted);}
+.qual-regular{background:var(--success-bg);color:var(--success);}
+.qual-top{background:var(--info-bg);color:var(--info);}
+.qual-mdrt{background:linear-gradient(90deg, #E0E7FF, #C7D2FE);color:#3730A3;}
+.qual-cot{background:linear-gradient(90deg, #FEF3C7, #FDE68A);color:#92400E;}
+.qual-tot{background:linear-gradient(90deg, #FFEDD5, #FED7AA);color:#9A3412;}
+
+/* ── Qual table ── */
+.qual-table{width:100%;font-size:13px;border-collapse:collapse;}
+.qual-table th{text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:2px solid var(--border);}
+.qual-table td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.qual-table tr:last-child td{border-bottom:none;}
+.chk-yes{color:var(--success);font-size:18px;font-weight:700;}
+.chk-no{color:var(--border-strong);font-size:18px;}
+
+/* ── Month table ── */
+.month-table{width:100%;border-collapse:collapse;font-size:13px;}
+.month-table th{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 8px 14px;text-align:center;border-bottom:2px solid var(--border);white-space:nowrap;}
+.month-table th:first-child{text-align:left;}
+.month-table td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.month-table tr:last-child td{border-bottom:none;}
+.month-table input[type=number]{font-size:13px;padding:8px;font-family:'IBM Plex Mono',monospace;text-align:right; border-color:transparent; background:transparent;}
+.month-table input[type=number]:focus{background:var(--surface); border-color:var(--primary-mid);}
+.month-table input[data-f="fycTarget"] { background: var(--bg); border-radius:6px; }
+.month-lbl{font-weight:600;color:var(--text-mid);font-size:13px;padding-left:6px;white-space:nowrap;}
+.q-divider td{background:var(--bg);padding:6px 10px;font-size:11px;color:var(--text-mid);font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.badge-sm{display:inline-block;font-size:11px;padding:4px 10px;border-radius:12px;font-weight:600;white-space:nowrap;}
+.badge-active{background:var(--success-bg);color:var(--success);}
+.badge-inactive{background:var(--bg);color:var(--text-muted);border:1px solid var(--border);}
+
+/* ── Limra card ── */
+.limra-label-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;}
+.limra-field label{font-size:12px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;text-align:center;}
+.limra-field input{text-align:center; background:var(--bg); border-color:transparent;}
+.limra-chip{display:inline-block;font-size:11px;padding:4px 10px;border-radius:12px;margin-top:6px; font-weight:600;}
+.limra-high{background:var(--success-bg);color:var(--success);}
+.limra-low{background:var(--warn-bg);color:var(--warn);}
+.limra-fail{background:var(--danger-bg);color:var(--danger);}
+
+/* ── Bonus cards ── */
+.bonus-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow-sm); transition:transform .2s;}
+.bonus-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-md);}
+.bonus-card:last-child{margin-bottom:0;}
+.bonus-card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--bg);border-bottom:1px solid var(--border);}
+.bonus-card-title{font-size:13px;font-weight:700;color:var(--text-mid);}
+.bonus-card-amt{font-size:16px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+.bonus-card-amt.has-val{color:var(--primary);}
+.bonus-detail{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;background:var(--surface);}
+.bd-item{display:flex;flex-direction:column;}
+.bd-lbl{color:var(--text-muted);font-weight:600;margin-bottom:4px;}
+.bd-val{font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+
+/* ── Grand total ── */
+.grand-total{padding:1.5rem;background:var(--bg-dark-grad);border-radius:20px;display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;box-shadow:var(--shadow-glow);}
+.gt-label{font-size:15px;color:rgba(255,255,255,0.7);font-weight:600;}
+.gt-value{font-size:36px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#fff;}
+
+/* ── Rate table ── */
+.tab-row{display:flex;gap:10px;margin-bottom:1.25rem;}
+.tab-btn{padding:10px 20px;font-size:13px;font-weight:600;font-family:'IBM Plex Sans Thai',sans-serif;border:none;border-radius:20px;background:var(--bg);color:var(--text-mid);cursor:pointer;transition:all .2s;}
+.tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 4px 10px rgba(59, 130, 246, 0.3);}
+.rate-table{width:100%;border-collapse:collapse;font-size:13px;}
+.rate-table th{text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:2px solid var(--border);}
+.rate-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+.rate-table tr:last-child td{border-bottom:none;}
+.rate-table tr.active-tier td{background:var(--primary-pale);color:var(--primary-dark);font-weight:700;border-radius:8px;}
+.rate-table tr.active-tier td:first-child::before{content:'● ';font-size:10px;color:var(--primary); margin-right:4px;}
+
+/* ── Footer ── */
+.footer{text-align:center;font-size:12px;color:var(--text-muted);padding:2rem 0 1rem;letter-spacing:0.02em;font-weight:500;}
+
+.slide-toggle{display:inline-flex;background:var(--bg);border-radius:24px;padding:4px;gap:2px;border:1px solid var(--border);}
+.slide-toggle-btn{padding:8px 20px;font-size:13px;border:none;border-radius:20px;background:transparent;color:var(--text-mid);cursor:pointer;transition:all .2s ease;font-family:'IBM Plex Sans Thai',sans-serif;font-weight:600;white-space:nowrap;}
+.slide-toggle-btn.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+
+@media print{
+  .header,.btn-print{display:none!important;}
+  .page{padding:0;max-width:100%;background:#fff;}
+  body { background: #fff; }
+  .card{border:1px solid #ddd;break-inside:avoid;box-shadow:none;}
+  .two-col{grid-template-columns:1fr 1fr;}
+  .grand-total, .exec-metric.highlight { background: #f0f0f0 !important; color: #000 !important; box-shadow:none;}
+  .gt-value, .em-val, .em-lbl, .em-sub, .gt-label { color: #000 !important; }
+}
+.csv-btn{
+  font-size:11px;font-weight:600;padding:6px 14px;border-radius:14px;border:none;
+  background:var(--bg);color:var(--text-mid);cursor:pointer;white-space:nowrap;
+  transition:all .2s;
+}
+.csv-btn:hover{background:var(--primary-pale);color:var(--primary);}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo"><span>MCDJ</span></div>
+    <span class="header-title">WEALTH ADVISOR DASHBOARD</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="header-year">MCDJ WEALTH ADVISOR · 2026</span>
+    <button class="btn-print" onclick="window.print()">พิมพ์รายงาน</button>
+  </div>
+</header>
+
+<main class="page">
+<div class="two-col">
+
+<!-- ══════════════════ LEFT COLUMN ══════════════════ -->
+<div>
+
+  <!-- Target Setting -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">🎯</div><div class="card-head-title">ตั้งเป้าหมาย</div></div>
+    <div class="card-body">
+      <div class="field">
+        <label>ชื่อตัวแทน</label>
+        <input type="text" id="agentName" placeholder="กรอกชื่อ-นามสกุล"/>
+      </div>
+      <div class="field">
+        <label>เป้าหมายคุณสมบัติ</label>
+        <select id="qualTarget" onchange="onQualChange()">
+          <option value="regular">Regular Agent</option>
+          <option value="top">Top Agent</option>
+          <option value="mdrt" selected>MDRT</option>
+          <option value="cot">COT</option>
+          <option value="tot">TOT</option>
+        </select>
+      </div>
+      <div id="fypTargetField" class="field">
+        <label>เป้าหมาย FYP (บาท)</label>
+        <input type="number" id="targetFYP" value="1964400" min="0"/>
+      </div>
+      <div class="field">
+        <label>เป้าหมาย FYC (บาท)</label>
+        <input type="number" id="targetFYC" value="982000" min="0"/>
+      </div>
+      <div class="field">
+        <label>เป้าหมายรายได้เฉลี่ย/เดือน (บาท)</label>
+        <input type="number" id="targetMonthlyIncome" value="0" min="0" placeholder="0"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Qualification Check -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">🏆</div><div class="card-head-title">ตรวจสอบคุณสมบัติ</div></div>
+    <div class="card-body" style="padding:0">
+      <div id="qualStatusRow" class="qual-status-row" style="margin:12px 14px 0;border-bottom:none;">
+        <span style="font-size:12px;color:var(--text-muted);">สถานะปัจจุบัน</span>
+        <span class="qual-badge qual-none" id="qualBadge">ยังไม่ผ่านเกณฑ์</span>
+      </div>
+      <table class="qual-table">
+        <thead><tr><th>เงื่อนไข</th><th>เป้า</th><th>ปัจจุบัน</th><th style="text-align:center">ผ่าน</th></tr></thead>
+        <tbody id="qualTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">📈</div><div class="card-head-title">ความคืบหน้า</div></div>
+    <div class="card-body">
+      <div class="prog-item" id="progFYPItem">
+        <div class="prog-top">
+          <span class="prog-name">FYP สะสม</span>
+          <span class="prog-val" id="pFYPval">฿0</span>
+        </div>
+        <div class="prog-bar-bg"><div class="prog-bar fyp" id="pFYPbar" style="width:0%"></div></div>
+        <div class="prog-sub" id="pFYPsub">0% ของเป้าหมาย</div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-top">
+          <span class="prog-name">FYC สะสม</span>
+          <span class="prog-val" id="pFYCval">฿0</span>
+        </div>
+        <div class="prog-bar-bg"><div class="prog-bar fyc" id="pFYCbar" style="width:0%"></div></div>
+        <div class="prog-sub" id="pFYCsub">0% ของเป้าหมาย</div>
+      </div>
+      <div class="prog-item" id="progActiveItem">
+        <div class="prog-top">
+          <span class="prog-name">เดือน Active</span>
+          <span class="prog-val" id="pActiveVal">0 / 9 เดือน</span>
+        </div>
+        <div class="prog-bar-bg"><div class="prog-bar active" id="pActivebar" style="width:0%"></div></div>
+        <div class="prog-sub" id="pActiveSub">ต้องการ 9 เดือน Active</div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-top">
+          <span class="prog-name">รายได้รวมเฉลี่ย/เดือน</span>
+          <span class="prog-val" id="pIncomeVal">฿0</span>
+        </div>
+        <div class="prog-bar-bg"><div class="prog-bar income" id="pIncomebar" style="width:0%"></div></div>
+        <div class="prog-sub" id="pIncomeSub">0% ของเป้าหมาย</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rate Tables -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">📊</div><div class="card-head-title">อัตราโบนัส</div></div>
+    <div class="card-body">
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('life',this)">Life</button>
+        <button class="tab-btn" onclick="switchTab('rider',this)">Rider</button>
+      </div>
+      <div style="margin-bottom:.75rem">
+        <div class="slide-toggle">
+          <button class="slide-toggle-btn active" id="rtgQ" onclick="switchRateView('quarter',this)">ไตรมาศ</button>
+          <button class="slide-toggle-btn" id="rtgA" onclick="switchRateView('annual',this)">ปี</button>
+        </div>
+      </div>
+      <div id="rateLife"></div>
+      <div id="rateRider" style="display:none"></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:.75rem">
+        ✦ Limra ≥89% ใช้อัตราสูง &nbsp;|&nbsp; 75–88% ใช้อัตราต่ำ &nbsp;|&nbsp; &lt;75% ไม่ได้รับโบนัส
+      </div>
+    </div>
+  </div>
+
+</div><!-- end left -->
+
+<!-- ══════════════════ RIGHT COLUMN ══════════════════ -->
+<div>
+
+  <!-- Executive Summary -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">📋</div><div class="card-head-title">Executive Summary</div></div>
+    <div class="card-body">
+      <div class="exec-grid">
+        <div class="exec-metric">
+          <div class="em-lbl">FYP YTD</div>
+          <div class="em-val" id="eFYP">฿0</div>
+          <div class="em-sub">First Year Premium</div>
+        </div>
+        <div class="exec-metric">
+          <div class="em-lbl">FYC YTD</div>
+          <div class="em-val" id="eFYC">฿0</div>
+          <div class="em-sub">First Year Commission</div>
+        </div>
+        <div class="exec-metric">
+          <div class="em-lbl">กรมธรรม์รวม</div>
+          <div class="em-val" id="eCases">0</div>
+          <div class="em-sub">ฉบับ / <span id="eActive">0</span> เดือน Active</div>
+        </div>
+      </div>
+      <div class="exec-grid-2">
+        <div class="exec-metric highlight">
+          <div class="em-lbl">รายได้รวมทั้งปี</div>
+          <div class="em-val large" id="eTotalIncome">฿0</div>
+          <div class="em-sub">Real · FYC + โบนัสทั้งหมด</div>
+          <div class="em-sub"><span style="font-size:11px;color:var(--text-muted)">Forecast: (<span id="eForecastIncome">฿0</span>)</span></div>
+        </div>
+        <div class="exec-metric success">
+          <div class="em-lbl">รายได้เฉลี่ย / เดือน</div>
+          <div class="em-val large" id="eAvgIncome">฿0</div>
+          <div class="em-sub">Real · รายได้รวม ÷ 12</div>
+          <div class="em-sub"><span style="font-size:11px;color:var(--text-muted)">Forecast: (<span id="eForecastAvg">฿0</span>)</span></div>
+        </div>
+      </div>
+      <!-- Remaining to target -->
+      <div class="remain-box">
+        <div class="remain-title">⬇ เหลือถึงเป้าหมาย</div>
+        <div class="remain-grid" id="remainGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quarterly Limra -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">📏</div><div class="card-head-title">Limra รายไตรมาส (%)</div></div>
+    <div class="card-body">
+      <div class="field-row-4">
+        <div class="limra-field">
+          <label>Q1 (มี.ค.)</label>
+          <input type="number" id="limraQ1" min="0" max="100" placeholder="%" value="100" data-q="0"/>
+          <div id="limraQ1chip" style="text-align:center;margin-top:3px;font-size:11px;min-height:18px"></div>
+        </div>
+        <div class="limra-field">
+          <label>Q2 (มิ.ย.)</label>
+          <input type="number" id="limraQ2" min="0" max="100" placeholder="%" value="100" data-q="1"/>
+          <div id="limraQ2chip" style="text-align:center;margin-top:3px;font-size:11px;min-height:18px"></div>
+        </div>
+        <div class="limra-field">
+          <label>Q3 (ก.ย.)</label>
+          <input type="number" id="limraQ3" min="0" max="100" placeholder="%" value="100" data-q="2"/>
+          <div id="limraQ3chip" style="text-align:center;margin-top:3px;font-size:11px;min-height:18px"></div>
+        </div>
+        <div class="limra-field">
+          <label>Q4 (ธ.ค.)</label>
+          <input type="number" id="limraQ4" min="0" max="100" placeholder="%" value="100" data-q="3"/>
+          <div id="limraQ4chip" style="text-align:center;margin-top:3px;font-size:11px;min-height:18px"></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:.5rem">Q4 Limra ใช้คำนวณโบนัสรายปีด้วย</div>
+    </div>
+  </div>
+
+  <!-- Monthly Data Input -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-icon">📝</div>
+      <div class="card-head-title">บันทึกข้อมูลรายเดือน</div>
+      <div style="margin-left:auto;display:flex;gap:6px">
+        <button class="csv-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <label class="csv-btn" style="cursor:pointer">⬆ Import CSV<input type="file" accept=".csv" style="display:none" onchange="importCSV(event)"/></label>
+      </div>
+    </div>
+    <div class="card-body" style="padding:.75rem 1rem;overflow-x:auto">
+      <table class="month-table">
+        <thead>
+          <tr>
+            <th>เดือน</th>
+            <th>FYP</th>
+            <th>FYC Target</th>
+            <th>FYC Life</th>
+            <th>FYC Rider</th>
+            <th>กรมธรรม์</th>
+            <th>Active</th>
+          </tr>
+        </thead>
+        <tbody id="monthBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bonus Breakdown -->
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">💰</div><div class="card-head-title">สรุปโบนัส</div></div>
+    <div class="card-body">
+      <div id="bonusCards"></div>
+      <div class="grand-total">
+        <div class="gt-label">โบนัสรวมทั้งปี</div>
+        <div class="gt-value" id="grandTotal">฿0</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end right -->
+</div><!-- end two-col -->
+<div class="footer">MCDJ WEALTH ADVISOR · Agent Production Dashboard 2026 · คำนวณจากข้อมูลที่กรอกเท่านั้น</div>
+</main>
+
+<script>
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const Q_LABEL = ['Q1','Q1','Q1','Q2','Q2','Q2','Q3','Q3','Q3','Q4','Q4','Q4'];
+const Q_NAMES = ['Q1 · ม.ค.–มี.ค.','Q2 · เม.ย.–มิ.ย.','Q3 · ก.ค.–ก.ย.','Q4 · ต.ค.–ธ.ค.'];
+const Q_RANGES = ['ม.ค.–มี.ค.','เม.ย.–มิ.ย.','ก.ค.–ก.ย.','ต.ค.–ธ.ค.'];
+
+const LIFE_TIERS = [
+  {lo:0,hi:15500,low:0,high:0},
+  {lo:15500,hi:31000,low:0.11,high:0.13},
+  {lo:31000,hi:63000,low:0.14,high:0.16},
+  {lo:63000,hi:105000,low:0.20,high:0.22},
+  {lo:105000,hi:155000,low:0.24,high:0.26},
+  {lo:155000,hi:210000,low:0.26,high:0.28},
+  {lo:210000,hi:Infinity,low:0.28,high:0.30},
+];
+const RIDER_TIERS = [
+  {lo:0,hi:5000,low:0,high:0},
+  {lo:5000,hi:9500,low:0.11,high:0.13},
+  {lo:9500,hi:20000,low:0.14,high:0.16},
+  {lo:20000,hi:31000,low:0.20,high:0.22},
+  {lo:31000,hi:47000,low:0.24,high:0.26},
+  {lo:47000,hi:63000,low:0.26,high:0.28},
+  {lo:63000,hi:Infinity,low:0.28,high:0.30},
+];
+
+// Annual tier tables: same rates, thresholds ×4
+const LIFE_TIERS_ANNUAL  = LIFE_TIERS.map(t=>({...t, lo:t.lo*4, hi:t.hi===Infinity?Infinity:t.hi*4}));
+const RIDER_TIERS_ANNUAL = RIDER_TIERS.map(t=>({...t, lo:t.lo*4, hi:t.hi===Infinity?Infinity:t.hi*4}));
+
+// Qualification levels
+// type: 'fyc_active' = Regular/Top, 'fyp_or_fyc' = MDRT/COT/TOT
+const QUAL_LEVELS = {
+  regular: {label:'Regular Agent', type:'fyc_active', fyp:null, fyc:120000,  active:9,  cls:'qual-regular'},
+  top:     {label:'Top Agent',     type:'fyc_active', fyp:null, fyc:240000,  active:9,  cls:'qual-top'},
+  mdrt:    {label:'MDRT',          type:'fyp_or_fyc', fyp:1964400, fyc:982000, active:null, cls:'qual-mdrt'},
+  cot:     {label:'COT',           type:'fyp_or_fyc', fyp:5893200, fyc:2946600, active:null, cls:'qual-cot'},
+  tot:     {label:'TOT',           type:'fyp_or_fyc', fyp:11786400, fyc:5893200, active:null, cls:'qual-tot'},
+};
+
+let mData = Array.from({length:12}, ()=>({fyp:'',fycLife:'',fycRider:'',cases:'',fycTarget:''}));
+let limraQ = [100,100,100,100]; // Q1 Q2 Q3 Q4
+
+// ── Helpers ──────────────────────────────────────────────────────────────
+function fmt(n){ return Math.round(n).toLocaleString('th-TH'); }
+function fmtPct(n){ return n.toFixed(1)+'%'; }
+function fmtPctI(n){ return Math.round(n)+'%'; }
+function v(id){ return parseFloat(document.getElementById(id).value)||0; }
+
+function isActive(i){
+  return (parseInt(mData[i].cases)||0) > 0;
+}
+
+function getRate(fyc, limra, tiers){
+  if(!limra || limra < 75) return 0;
+  const hi = limra >= 89;
+  for(const t of tiers){
+    if(fyc > t.lo && (t.hi===Infinity || fyc<=t.hi)) return hi ? t.high : t.low;
+  }
+  return 0;
+}
+
+function getTierIdx(fyc, tiers){
+  for(let i=0;i<tiers.length;i++){
+    const t = tiers[i];
+    if(fyc > t.lo && (t.hi===Infinity || fyc<=t.hi)) return i;
+  }
+  return -1;
+}
+
+function limraChip(limra){
+  if(!limra) return '<span style="color:var(--text-muted)">–</span>';
+  if(limra>=89) return `<span class="limra-chip limra-high">${limra}% อัตราสูง</span>`;
+  if(limra>=75) return `<span class="limra-chip limra-low">${limra}% อัตราต่ำ</span>`;
+  return `<span class="limra-chip limra-fail">${limra}% ไม่ได้รับโบนัส</span>`;
+}
+
+// ── Core Calculations ─────────────────────────────────────────────────────
+// Returns actual FYC Life for month, or monthly FYC Target if actual is empty/zero
+function effectiveFYCLife(i){
+  const actual = parseFloat(mData[i].fycLife)||0;
+  return actual > 0 ? actual : (parseFloat(mData[i].fycTarget)||0);
+}
+
+// Forecast versions: uses fycTarget for every month (pure projection)
+function calcQForecast(qIdx){
+  const ms = [0,1,2].map(m=>qIdx*3+m);
+  const limra = limraQ[qIdx] || 0;
+  const fycLife  = ms.reduce((s,m)=>s+(parseFloat(mData[m].fycTarget)||0),0);
+  const fycRider = ms.reduce((s,m)=>s+(parseFloat(mData[m].fycRider)||0),0);
+  const rL = getRate(fycLife, limra, LIFE_TIERS);
+  const rR = getRate(fycRider, limra, RIDER_TIERS);
+  return {fycLife, fycRider, bonusLife:fycLife*rL, bonusRider:fycRider*rR, total:fycLife*rL+fycRider*rR};
+}
+
+function calcAnnualForecast(){
+  const limra = limraQ[3] || 0;
+  const fycLife  = mData.reduce((s,d)=>s+(parseFloat(d.fycTarget)||0),0);
+  const fycRider = mData.reduce((s,d)=>s+(parseFloat(d.fycRider)||0),0);
+  const rL = getRate(fycLife, limra, LIFE_TIERS_ANNUAL);
+  const rR = getRate(fycRider, limra, RIDER_TIERS_ANNUAL);
+  return {fycLife, bonusLife:fycLife*rL, bonusRider:fycRider*rR, total:fycLife*rL+fycRider*rR};
+}
+
+// Fill un-edited month FYC targets with effFYC/12
+function fillFYCTargets(tFYC){
+  const perMonth = Math.round((parseFloat(tFYC)||0) / 12);
+  mData.forEach((d,i)=>{
+    d.fycTarget = perMonth;
+    const inp = document.querySelector(`input[data-f="fycTarget"][data-i="${i}"]`);
+    if(inp) inp.value = perMonth;
+  });
+}
+
+function calcQ(qIdx){
+  const ms = [0,1,2].map(m=>qIdx*3+m);
+  const limra = limraQ[qIdx] || 0;
+  const fycLife  = ms.reduce((s,m)=>s+effectiveFYCLife(m),0);
+  const fycRider = ms.reduce((s,m)=>s+(parseFloat(mData[m].fycRider)||0),0);
+  const rL = getRate(fycLife, limra, LIFE_TIERS);
+  const rR = getRate(fycRider, limra, RIDER_TIERS);
+  const bonusLife  = fycLife  * rL;
+  const bonusRider = fycRider * rR;
+  return {fycLife, fycRider, limra, rateLife:rL, rateRider:rR, bonusLife, bonusRider, total:bonusLife+bonusRider};
+}
+
+function calcAnnual(qBonuses){
+  const limra = limraQ[3] || 0; // Q4 Limra for annual
+  // Full-year FYC (actual if entered, else monthly target as fallback)
+  const fycLife  = mData.reduce((s,d,i)=>s+effectiveFYCLife(i),0);
+  const fycRider = mData.reduce((s,d)=>s+(parseFloat(d.fycRider)||0),0);
+  // Use annual tiers (thresholds ×4) for rate lookup
+  const rL = getRate(fycLife, limra, LIFE_TIERS_ANNUAL);
+  const rR = getRate(fycRider, limra, RIDER_TIERS_ANNUAL);
+  // Standalone annual bonus — no quarterly deduction
+  const bonusLife  = fycLife  * rL;
+  const bonusRider = fycRider * rR;
+  return {fycLife, fycRider, limra, rateLife:rL, rateRider:rR, bonusLife, bonusRider, total:bonusLife+bonusRider};
+}
+
+// ── Table Build (once) ────────────────────────────────────────────────────
+function buildMonthTable(){
+  const tbody = document.getElementById('monthBody');
+  tbody.innerHTML = '';
+  let lastQ = '';
+  mData.forEach((d,i)=>{
+    const q = Q_LABEL[i];
+    if(q !== lastQ){
+      const qr = document.createElement('tr');
+      qr.className = 'q-divider';
+      qr.innerHTML = `<td colspan="7">${q} · ${Q_RANGES[Math.floor(i/3)]}</td>`;
+      tbody.appendChild(qr);
+      lastQ = q;
+    }
+    const active = isActive(i);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="month-lbl">${MONTHS[i]}</td>
+      <td><input type="number" min="0" placeholder="0" value="${d.fyp}" data-i="${i}" data-f="fyp"/></td>
+      <td><input type="number" min="0" placeholder="0" value="${d.fycTarget}" data-i="${i}" data-f="fycTarget" style="background:var(--gold-pale)"/></td>
+      <td><input type="number" min="0" placeholder="0" value="${d.fycLife}" data-i="${i}" data-f="fycLife"/></td>
+      <td><input type="number" min="0" placeholder="0" value="${d.fycRider}" data-i="${i}" data-f="fycRider"/></td>
+      <td><input type="number" min="0" step="1" placeholder="0" value="${d.cases}" data-i="${i}" data-f="cases" style="max-width:60px"/></td>
+      <td style="text-align:center"><span id="badge-${i}" class="badge-sm ${active?'badge-active':'badge-inactive'}">${active?'Active':'–'}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const i=parseInt(e.target.dataset.i), f=e.target.dataset.f;
+      mData[i][f] = e.target.value;
+      recalc();
+    });
+  });
+}
+
+function updateBadges(){
+  mData.forEach((_,i)=>{
+    const b = document.getElementById('badge-'+i);
+    if(!b) return;
+    const active = isActive(i);
+    b.className = 'badge-sm '+(active?'badge-active':'badge-inactive');
+    b.textContent = active?'Active':'–';
+  });
+}
+
+// ── Limra chips update ────────────────────────────────────────────────────
+function updateLimraChips(){
+  [1,2,3,4].forEach(n=>{
+    const val = limraQ[n-1];
+    const el = document.getElementById('limraQ'+n+'chip');
+    if(!val){ el.innerHTML=''; return; }
+    if(val>=89) el.innerHTML=`<span class="limra-chip limra-high">อัตราสูง</span>`;
+    else if(val>=75) el.innerHTML=`<span class="limra-chip limra-low">อัตราต่ำ</span>`;
+    else el.innerHTML=`<span class="limra-chip limra-fail">ไม่ได้รับโบนัส</span>`;
+  });
+}
+
+// ── Qual change ───────────────────────────────────────────────────────────
+function onQualChange(){
+  const id = document.getElementById('qualTarget').value;
+  const ql = QUAL_LEVELS[id];
+  document.getElementById('targetFYC').value = ql.fyc;
+  fillFYCTargets(ql.fyc);
+  const hasFYP = ql.fyp !== null;
+  document.getElementById('fypTargetField').classList.toggle('hidden', !hasFYP);
+  if(hasFYP) document.getElementById('targetFYP').value = ql.fyp;
+  // Active months progress: show only for fyc_active types
+  document.getElementById('progActiveItem').classList.toggle('hidden', ql.type !== 'fyc_active');
+  // FYP progress: show only for fyp_or_fyc types
+  document.getElementById('progFYPItem').classList.toggle('hidden', ql.type !== 'fyp_or_fyc');
+  recalc();
+}
+
+// ── Rate tables ───────────────────────────────────────────────────────────
+let rateViewMode = 'quarter'; // 'quarter' | 'annual'
+
+function buildRateTable(id, tiersQ, tiersA, activeIdxQ, activeIdxA){
+  const isAnnual = rateViewMode === 'annual';
+  const tiers = isAnnual ? tiersA : tiersQ;
+  const activeIdx = isAnnual ? activeIdxA : activeIdxQ;
+  const colLabel = isAnnual ? 'FYC ทั้งปี (บาท)' : 'FYC ต่อไตรมาศ (บาท)';
+  let html = `<table class="rate-table"><thead><tr><th>${colLabel}</th><th>Limra &lt;89%</th><th>Limra ≥89%</th></tr></thead><tbody>`;
+  tiers.forEach((t,i)=>{
+    const lo = fmt(t.lo);
+    const hi = t.hi===Infinity ? 'ขึ้นไป' : fmt(t.hi);
+    html+=`<tr class="${i===activeIdx?'active-tier':''}"><td>${lo} – ${hi}</td><td>${(t.low*100).toFixed(0)}%</td><td>${(t.high*100).toFixed(0)}%</td></tr>`;
+  });
+  html+='</tbody></table>';
+  document.getElementById(id).innerHTML = html;
+}
+
+function switchRateView(mode, el){
+  rateViewMode = mode;
+  document.querySelectorAll('.slide-toggle-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  recalc();
+}
+
+function switchTab(type,el){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('rateLife').style.display  = type==='life'  ?'':'none';
+  document.getElementById('rateRider').style.display = type==='rider' ?'':'none';
+}
+
+// ── Main recalc ───────────────────────────────────────────────────────────
+function recalc(){
+  updateBadges();
+  updateLimraChips();
+
+  const qualId  = document.getElementById('qualTarget').value;
+  const ql      = QUAL_LEVELS[qualId];
+  const tFYP    = v('targetFYP');
+  const tFYC    = v('targetFYC');
+  const tMonthly= v('targetMonthlyIncome');
+  // Effective target = max(manual, qual minimum) for both FYP and FYC
+  const effFYP  = Math.max(tFYP, ql.fyp || 0);
+  const effFYC  = Math.max(tFYC, ql.fyc || 0);
+
+  const totalFYP      = mData.reduce((s,d)=>s+(parseFloat(d.fyp)||0),0);
+  const totalFYCLife  = mData.reduce((s,d)=>s+(parseFloat(d.fycLife)||0),0);
+  const totalFYCRider = mData.reduce((s,d)=>s+(parseFloat(d.fycRider)||0),0);
+  const totalCases    = mData.reduce((s,d)=>s+(parseInt(d.cases)||0),0);
+  const activeMonths  = mData.filter((_,i)=>isActive(i)).length;
+
+  // ── Bonus calc ──
+  const qBonuses = [0,1,2,3].map(q=>calcQ(q));
+  const annBonus = calcAnnual(qBonuses);
+  const totalBonus = qBonuses.reduce((s,q)=>s+q.total,0) + annBonus.total;
+  const totalIncome = totalFYCLife + totalBonus;
+  const avgIncome   = totalIncome / 12;
+
+  // ── Forecast ──
+  const qForecast = [0,1,2,3].map(q=>calcQForecast(q));
+  const annForecast = calcAnnualForecast();
+  const totalForecastBonus = qForecast.reduce((s,q)=>s+q.total,0) + annForecast.total;
+  const totalForecastFYCLife = mData.reduce((s,d)=>s+(parseFloat(d.fycTarget)||0),0);
+  const totalForecastIncome = totalForecastFYCLife + totalForecastBonus;
+  const avgForecastIncome = totalForecastIncome / 12;
+
+  // ── Executive Summary ──
+  document.getElementById('eFYP').textContent = '฿'+fmt(totalFYP);
+  document.getElementById('eFYC').textContent = '฿'+fmt(totalFYCLife);
+  document.getElementById('eCases').textContent = totalCases;
+  document.getElementById('eActive').textContent = activeMonths;
+  document.getElementById('eTotalIncome').textContent = '฿'+fmt(totalIncome);
+  document.getElementById('eAvgIncome').textContent = '฿'+fmt(avgIncome);
+  document.getElementById('eForecastIncome').textContent = '฿'+fmt(totalForecastIncome);
+  document.getElementById('eForecastAvg').textContent = '฿'+fmt(avgForecastIncome);
+
+  // ── Remaining to target ──
+  let remainItems = [];
+  if(ql.type === 'fyc_active'){
+    const fycRem   = Math.max(0, effFYC - totalFYCLife);
+    const activeRem= Math.max(0, ql.active - activeMonths);
+    remainItems.push({lbl:'FYC ขาดอีก', val:fycRem, prefix:'฿', zero: fycRem===0});
+    remainItems.push({lbl:'เดือน Active ขาดอีก', val:activeRem, suffix:' เดือน', zero: activeRem===0});
+  } else {
+    const fypRem = Math.max(0, effFYP - totalFYP);
+    const fycRem = Math.max(0, effFYC - totalFYCLife);
+    remainItems.push({lbl:'FYP ขาดอีก', val:fypRem, prefix:'฿', zero: fypRem===0, note:'(เส้นทาง FYP)'});
+    remainItems.push({lbl:'FYC ขาดอีก', val:fycRem, prefix:'฿', zero: fycRem===0, note:'(เส้นทาง FYC)'});
+  }
+  const incomeGap = tMonthly > 0 ? Math.max(0, tMonthly - avgIncome) : null;
+  if(incomeGap !== null) remainItems.push({lbl:'รายได้เฉลี่ยขาดอีก', val:incomeGap, prefix:'฿', suffix:'/เดือน', zero: incomeGap===0});
+
+  document.getElementById('remainGrid').innerHTML = remainItems.map(ri=>`
+    <div class="remain-item">
+      <span class="remain-lbl">${ri.lbl}${ri.note?`<br/><span style="font-size:10px;color:var(--text-muted)">${ri.note}</span>`:''}</span>
+      <span class="remain-val ${ri.zero?'zero':''}">${ri.zero?'✓ ผ่านแล้ว':(ri.prefix||'')+fmt(ri.val)+(ri.suffix||'')}</span>
+    </div>`).join('');
+
+  // ── Progress bars ──
+  const pFYP = effFYP>0 ? Math.min(100, totalFYP/effFYP*100) : 0;
+  const pFYC = effFYC>0 ? Math.min(100, totalFYCLife/effFYC*100) : 0;
+  const activeTarget = ql.type==='fyc_active' ? ql.active : 12;
+  const pActive = Math.min(100, activeMonths/activeTarget*100);
+  const pIncome = tMonthly>0 ? Math.min(100, avgIncome/tMonthly*100) : 0;
+
+  document.getElementById('pFYPval').textContent = '฿'+fmt(totalFYP);
+  document.getElementById('pFYPbar').style.width  = pFYP.toFixed(1)+'%';
+  document.getElementById('pFYPsub').textContent  = fmtPct(pFYP)+' ของเป้า ฿'+fmt(effFYP);
+
+  document.getElementById('pFYCval').textContent = '฿'+fmt(totalFYCLife);
+  document.getElementById('pFYCbar').style.width  = pFYC.toFixed(1)+'%';
+  document.getElementById('pFYCsub').textContent  = fmtPct(pFYC)+' ของเป้า ฿'+fmt(effFYC);
+
+  document.getElementById('pActiveVal').textContent = `${activeMonths} / ${ql.type==='fyc_active'?ql.active:12} เดือน`;
+  document.getElementById('pActivebar').style.width  = pActive.toFixed(1)+'%';
+  document.getElementById('pActiveSub').textContent  = ql.type==='fyc_active'?`ต้องการ ${ql.active} เดือน Active`:'Active months';
+
+  document.getElementById('pIncomeVal').textContent = '฿'+fmt(avgIncome);
+  document.getElementById('pIncomebar').style.width  = pIncome.toFixed(1)+'%';
+  document.getElementById('pIncomeSub').textContent  = tMonthly>0 ? fmtPct(pIncome)+' ของเป้าหมาย' : '(ยังไม่ได้ตั้งเป้าหมาย)';
+
+  // ── Qualification check (single selected qual) ──
+  let qualPassed = false;
+  if(ql.type === 'fyc_active'){
+    const fycOk    = totalFYCLife >= ql.fyc;
+    const activeOk = activeMonths >= ql.active;
+    qualPassed = fycOk && activeOk;
+    document.getElementById('qualTableBody').innerHTML = `
+      <tr>
+        <td>FYC ≥ ฿${fmt(ql.fyc)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(ql.fyc)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(totalFYCLife)}</td>
+        <td style="text-align:center"><span class="${fycOk?'chk-yes':'chk-no'}">${fycOk?'✓':'○'}</span></td>
+      </tr>
+      <tr>
+        <td>Active ≥ ${ql.active} เดือน</td>
+        <td style="font-family:'IBM Plex Mono',monospace">${ql.active} เดือน</td>
+        <td style="font-family:'IBM Plex Mono',monospace">${activeMonths} เดือน</td>
+        <td style="text-align:center"><span class="${activeOk?'chk-yes':'chk-no'}">${activeOk?'✓':'○'}</span></td>
+      </tr>`;
+  } else {
+    const fypOk = totalFYP >= ql.fyp;
+    const fycOk = totalFYCLife >= ql.fyc;
+    qualPassed = fypOk || fycOk;
+    document.getElementById('qualTableBody').innerHTML = `
+      <tr>
+        <td>FYP ≥ ฿${fmt(ql.fyp)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(ql.fyp)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(totalFYP)}</td>
+        <td style="text-align:center"><span class="${fypOk?'chk-yes':'chk-no'}">${fypOk?'✓':'○'}</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--text-muted);font-size:12px" colspan="4">หรือ</td>
+      </tr>
+      <tr>
+        <td>FYC ≥ ฿${fmt(ql.fyc)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(ql.fyc)}</td>
+        <td style="font-family:'IBM Plex Mono',monospace">฿${fmt(totalFYCLife)}</td>
+        <td style="text-align:center"><span class="${fycOk?'chk-yes':'chk-no'}">${fycOk?'✓':'○'}</span></td>
+      </tr>`;
+  }
+
+  // qual badge
+  const qb = document.getElementById('qualBadge');
+  qb.textContent = qualPassed ? `✓ ${ql.label}` : `ยังไม่ผ่าน ${ql.label}`;
+  qb.className = 'qual-badge ' + (qualPassed ? ql.cls : 'qual-none');
+
+  // ── Bonus cards ──
+  const qNames = Q_NAMES;
+  let bHTML = '';
+  qBonuses.forEach((q,i)=>{
+    bHTML += `
+    <div class="bonus-card">
+      <div class="bonus-card-head">
+        <div class="bonus-card-title">${qNames[i]}</div>
+        <div class="bonus-card-amt ${q.total>0?'has-val':''}">฿${fmt(q.total)}</div>
+      </div>
+      <div class="bonus-detail">
+        <div class="bd-item"><span class="bd-lbl">Bonus Life (FYC Life)</span><span class="bd-val">฿${fmt(q.fycLife)} × ${fmtPctI(q.rateLife*100)} = ฿${fmt(q.bonusLife)}</span></div>
+        <div class="bd-item"><span class="bd-lbl">Bonus Rider (FYC Rider)</span><span class="bd-val">฿${fmt(q.fycRider)} × ${fmtPctI(q.rateRider*100)} = ฿${fmt(q.bonusRider)}</span></div>
+        <div class="bd-item" style="grid-column:1/-1"><span class="bd-lbl">Limra Q${i+1}</span><span class="bd-val">${limraChip(q.limra)}</span></div>
+      </div>
+    </div>`;
+  });
+  bHTML += `
+  <div class="bonus-card">
+    <div class="bonus-card-head">
+      <div class="bonus-card-title">โบนัสรายปี (ส่วนเพิ่มจากไตรมาส)</div>
+      <div class="bonus-card-amt ${annBonus.total>0?'has-val':''}">฿${fmt(annBonus.total)}</div>
+    </div>
+    <div class="bonus-detail">
+      <div class="bd-item"><span class="bd-lbl">Bonus Life (FYC ทั้งปี)</span><span class="bd-val">฿${fmt(annBonus.fycLife)} × ${fmtPctI(annBonus.rateLife*100)}% = ฿${fmt(annBonus.bonusLife)}</span></div>
+      <div class="bd-item"><span class="bd-lbl">Bonus Rider (FYC ทั้งปี)</span><span class="bd-val">฿${fmt(annBonus.fycRider)} × ${fmtPctI(annBonus.rateRider*100)}% = ฿${fmt(annBonus.bonusRider)}</span></div>
+      <div class="bd-item" style="grid-column:1/-1"><span class="bd-lbl">Limra Q4 (ใช้คำนวณรายปี)</span><span class="bd-val">${limraChip(annBonus.limra)}</span></div>
+    </div>
+  </div>`;
+  document.getElementById('bonusCards').innerHTML = bHTML;
+  document.getElementById('grandTotal').textContent = '฿'+fmt(totalBonus);
+
+  // ── Rate tables ──
+  // Rate table: ไตรมาศ highlights Q4 FYC in quarterly tiers; ปี highlights full-year FYC in annual tiers
+  const q4FYCLife  = qBonuses[3].fycLife;
+  const q4FYCRider = qBonuses[3].fycRider;
+  buildRateTable('rateLife',  LIFE_TIERS, LIFE_TIERS_ANNUAL,  getTierIdx(q4FYCLife,  LIFE_TIERS),  getTierIdx(totalFYCLife,  LIFE_TIERS_ANNUAL));
+  buildRateTable('rateRider', RIDER_TIERS, RIDER_TIERS_ANNUAL, getTierIdx(q4FYCRider, RIDER_TIERS), getTierIdx(totalFYCRider, RIDER_TIERS_ANNUAL));
+}
+
+// ── CSV Import / Export ──────────────────────────────────────────────────
+const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// CSV format:
+// [Settings]
+// Agent_Name,<value>
+// ...
+
+function exportCSV(){
+  const agentName = document.getElementById('agentName').value || 'agent';
+  const rows = [];
+  // Settings section
+  rows.push('[Settings]');
+  rows.push('Agent_Name,' + (document.getElementById('agentName').value||''));
+  rows.push('Qualification,' + document.getElementById('qualTarget').value);
+  rows.push('FYP_Target,' + (document.getElementById('targetFYP').value||''));
+  rows.push('FYC_Target,' + (document.getElementById('targetFYC').value||''));
+  rows.push('Monthly_Income_Target,' + (document.getElementById('targetMonthlyIncome').value||''));
+  rows.push('Limra_Q1,' + (document.getElementById('limraQ1').value||''));
+  rows.push('Limra_Q2,' + (document.getElementById('limraQ2').value||''));
+  rows.push('Limra_Q3,' + (document.getElementById('limraQ3').value||''));
+  rows.push('Limra_Q4,' + (document.getElementById('limraQ4').value||''));
+  // Monthly section
+  rows.push('[Monthly]');
+  rows.push('Month,FYP,FYC_Target,FYC_Life,FYC_Rider,Cases');
+  mData.forEach((d,i)=>{
+    rows.push([MONTH_LABELS[i], d.fyp||'', d.fycTarget||'', d.fycLife||'', d.fycRider||'', d.cases||''].join(','));
+  });
+  const blob = new Blob([rows.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = agentName.replace(/\s+/g,'_')+'_mcdj_data.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importCSV(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    const lines = ev.target.result.trim().split('\n').map(l=>l.trim()).filter(l=>l);
+    let section = '';
+    let monthIdx = 0;
+    let skipNextHeader = false;
+    const setEl = (id, val) => { const el = document.getElementById(id); if(el) el.value = val; };
+    lines.forEach(line=>{
+      if(line === '[Settings]'){ section='settings'; return; }
+      if(line === '[Monthly]'){  section='monthly';  skipNextHeader=true; return; }
+      if(skipNextHeader){ skipNextHeader=false; return; } // skip column header row
+      const cols = line.split(',');
+      const key  = cols[0].trim();
+      const val  = (cols[1]||'').trim();
+      if(section === 'settings'){
+        if(key === 'Agent_Name')           setEl('agentName', val);
+        else if(key === 'Qualification'){
+          setEl('qualTarget', val);
+          // trigger qual change to update UI (don't call fillFYCTargets yet)
+          const ql = QUAL_LEVELS[val];
+          if(ql){
+            const hasFYP = ql.fyp !== null;
+            document.getElementById('fypTargetField').classList.toggle('hidden', !hasFYP);
+            document.getElementById('progActiveItem').classList.toggle('hidden', ql.type !== 'fyc_active');
+            document.getElementById('progFYPItem').classList.toggle('hidden', ql.type !== 'fyp_or_fyc');
+          }
+        }
+        else if(key === 'FYP_Target')            setEl('targetFYP', val);
+        else if(key === 'FYC_Target')            setEl('targetFYC', val);
+        else if(key === 'Monthly_Income_Target') setEl('targetMonthlyIncome', val);
+        else if(key === 'Limra_Q1'){ setEl('limraQ1', val); limraQ[0]=parseFloat(val)||0; }
+        else if(key === 'Limra_Q2'){ setEl('limraQ2', val); limraQ[1]=parseFloat(val)||0; }
+        else if(key === 'Limra_Q3'){ setEl('limraQ3', val); limraQ[2]=parseFloat(val)||0; }
+        else if(key === 'Limra_Q4'){ setEl('limraQ4', val); limraQ[3]=parseFloat(val)||0; }
+      } else if(section === 'monthly'){
+        if(monthIdx >= 12) return;
+        mData[monthIdx].fyp       = cols[1]!==undefined ? cols[1].trim() : '';
+        mData[monthIdx].fycTarget = cols[2]!==undefined ? cols[2].trim() : '';
+        mData[monthIdx].fycLife   = cols[3]!==undefined ? cols[3].trim() : '';
+        mData[monthIdx].fycRider  = cols[4]!==undefined ? cols[4].trim() : '';
+        mData[monthIdx].cases     = cols[5]!==undefined ? cols[5].trim() : '';
+        monthIdx++;
+      }
+    });
+    // Reflect imported mData into DOM inputs
+    mData.forEach((d,i)=>{
+      ['fyp','fycTarget','fycLife','fycRider','cases'].forEach(f=>{
+        const inp = document.querySelector(`input[data-f="${f}"][data-i="${i}"]`);
+        if(inp) inp.value = d[f];
+      });
+    });
+    e.target.value = '';
+    recalc();
+  };
+  reader.readAsText(file);
+}
+
+// ── Event listeners ───────────────────────────────────────────────────────
+document.getElementById('targetFYP').addEventListener('input', recalc);
+document.getElementById('targetFYC').addEventListener('input', e=>{ fillFYCTargets(e.target.value); recalc(); });
+document.getElementById('targetMonthlyIncome').addEventListener('input', recalc);
+
+document.querySelectorAll('#limraQ1,#limraQ2,#limraQ3,#limraQ4').forEach(inp=>{
+  inp.addEventListener('input', e=>{
+    const q = parseInt(e.target.dataset.q);
+    limraQ[q] = parseFloat(e.target.value)||0;
+    recalc();
+  });
+});
+
+// ── Init ──────────────────────────────────────────────────────────────────
+buildMonthTable();
+onQualChange();
+</script>
+</body>
+</html>
